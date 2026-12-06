@@ -4,3 +4,16 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+# Security fixes for transitive dependencies whose parents pin an older major.
+# Drop each entry once its parent's own range reaches the fixed version.
+overrides:
+  # typescript-eslint is updated by hand (see .github/dependabot.yml);
+  # minimatch before 11.0.1 has GHSA-g3hv-75wg-m249.
+  "@typescript-eslint/typescript-estree>minimatch": ^11.0.10
+  # @capacitor/cli 8 asks for tar ^7.5.3; tar 7 has path traversal advisories
+  # fixed only in 8.0.0. The CLI calls only tar.extract, which tar 8 keeps.
+  "@capacitor/cli>tar": ^8.1.3
+  # xcode 3 (through @capacitor/cli) asks for uuid ^7; uuid before 11.1.1 has
+  # GHSA-w5hq-g745-h8pq. xcode calls only uuid.v4.
+  "xcode>uuid": ^11.1.1
