@@ -6,7 +6,7 @@ import { withTemporaryDirectory } from "@suite/test-support";
 import { startSuiteServer } from "./server.ts";
 
 describe("Phase 9 production trust boundary", () => {
-  it("enforces the public host/origin and trusts forwarding only from Almaz", async () => {
+  it("enforces the public host/origin and trusts forwarding only from the edge server", async () => {
     await withTemporaryDirectory(async (directory) => {
       const webRoot = join(directory, "web");
       await mkdir(webRoot);

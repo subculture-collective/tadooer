@@ -112,10 +112,10 @@ describe("network security configuration", () => {
 
   it("adds exact private addresses and nothing wider", () => {
     const xml = renderNetworkSecurityConfig({
-      hosts: ["10.0.0.50", "100.65.164.66", "10.0.0.50"],
+      hosts: ["10.20.30.50", "100.64.0.9", "10.20.30.50"],
     });
     expect(parseNetworkSecurityConfig(xml)).toEqual({
-      hosts: ["10.0.0.50", "100.65.164.66"],
+      hosts: ["10.20.30.50", "100.64.0.9"],
       trustUserCertificates: false,
     });
     expect(xml).not.toContain('includeSubdomains="true"');

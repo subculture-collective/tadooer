@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install the release tools on nuc from a checkout of this repository. Run as
+# Install the release tools on the production server from a checkout of this repository. Run as
 # root from the repository root: `sudo deploy/production/install-release-tools.sh`.
 set -euo pipefail
 test -f deploy/production/tadooer-release.sh

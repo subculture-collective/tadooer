@@ -12,7 +12,7 @@ on the Gitea release next to the desktop packages
 
 ## What has run, 2026-11-04
 
-- On Kvant (JDK 21, Android SDK platform 36): `android:doctor`,
+- On the development host (JDK 21, Android SDK platform 36): `android:doctor`,
   `android:test`, `android:debug` and `android:release` all pass; the first
   APK built from this project is 3.8 MB.
 - On the Android 15 emulator: the debug APK showed the setup page, connected
@@ -21,11 +21,11 @@ on the Gitea release next to the desktop packages
   showed Today, and a task added in the app reached the server. The signed
   release APK (version `0.15.0-rc.9`, code 18100) installed and connected to
   production.
-- On Soyuz (Xcode 27.2): the iPhone app builds for the simulator and, unsigned,
+- On the Mac workstation (Xcode 27.2): the iPhone app builds for the simulator and, unsigned,
   for devices; the Swift policy matches the shared JavaScript on every case.
 - Not yet: a real phone, Back, rotation, the keyboard, deep links, the share
   target, the Google handoff, offline capture, and the iOS app running in a
-  simulator (Soyuz needs Xcode's first-launch install, which asks for an
+  simulator (the Mac workstation needs Xcode's first-launch install, which asks for an
   administrator password).
 
 ## Versions
@@ -118,7 +118,7 @@ use a server at a private address (10/8, 172.16/12, 192.168/16, or a
 Tailscale address in 100.64/10) without HTTPS:
 
 ```sh
-pnpm --filter @suite/mobile android:cleartext 10.0.0.50   # one or more addresses
+pnpm --filter @suite/mobile android:cleartext 192.0.2.50   # one or more addresses
 pnpm android:debug
 pnpm --filter @suite/mobile android:cleartext             # show the current list
 pnpm --filter @suite/mobile android:cleartext --reset     # back to the default
@@ -150,7 +150,7 @@ The release key was created on 2026-11-04: `tadooer-release.jks`, alias
 `tadooer`, RSA 4096, PKCS12, certificate SHA-256
 `70:5E:A5:73:5C:EE:C6:36:C4:6D:92:0A:A2:34:6E:F5:47:04:87:21:3A:0F:6D:AB:EA:53:A4:87:F3:BB:7F:BB`.
 The keystore and its password file are in
-`~/.local/state/tadooer-android-signing/` on Kvant (mode 600), and in the
+`~/.local/state/tadooer-android-signing/` on the development host (mode 600), and in the
 repository secrets `ANDROID_KEYSTORE_B64` and `ANDROID_KEYSTORE_PASSWORD`,
 which the release workflow uses. Keep a third copy in the password vault: a
 lost key means every installed copy must be uninstalled, with its data, before

@@ -9,5 +9,5 @@
   "publicOrigin": "https://tadooer.subcult.tv",
   "status": "superseded",
   "migrationCount": 49,
-  "reason": "PR 161: GitHub/Gitea issue task sync; recorded after the fact from nuc tadooer-release.json"
+  "reason": "PR 161: GitHub/Gitea issue task sync; recorded after the fact from the production server tadooer-release.json"
 }

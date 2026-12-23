@@ -1,7 +1,7 @@
 # Releases
 
 A version tag releases Tadooer. The owner chose on 2026-11-04 that a tag
-deploys to production automatically, and that Soyuz builds the macOS app.
+deploys to production automatically, and that the Mac workstation builds the macOS app.
 
 ## Cut a release
 
@@ -21,14 +21,14 @@ channel refuses a version it has already recorded.
 | Job             | Runner                | Does                                                                                                                                                                                                            |
 | --------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `verify`        | `ubuntu-24.04`        | `pnpm verify` on the tagged commit. Every other job waits for it.                                                                                                                                               |
-| `server`        | `ubuntu-24.04`        | Builds the image with `SUITE_VERSION` and `SUITE_REVISION`, sends it to nuc over SSH, and runs the deploy there.                                                                                                |
+| `server`        | `ubuntu-24.04`        | Builds the image with `SUITE_VERSION` and `SUITE_REVISION`, sends it to the production server over SSH, and runs the deploy there.                                                                                                |
 | `desktop-linux` | `ubuntu-24.04`        | `pnpm package:desktop`; uploads the tar.gz, checksum and final update metadata to the Gitea release.                                                                                                            |
-| `desktop-mac`   | `macos-arm64` (Soyuz) | `pnpm package:desktop:mac:universal`; uploads the zip, the disk image and their checksums. Signing follows the repository's Mac signing variables; see [desktop updates](desktop.md#desktop-updates).           |
+| `desktop-mac`   | `macos-arm64` (the Mac workstation) | `pnpm package:desktop:mac:universal`; uploads the zip, the disk image and their checksums. Signing follows the repository's Mac signing variables; see [desktop updates](desktop.md#desktop-updates).           |
 | `android`       | `ubuntu-24.04`        | Installs JDK 21 and the Android SDK (pinned checksum), builds the release APK with the run number as `versionCode`, signs it with the release key and checks the certificate; uploads the APK and its checksum. |
-| `ios`           | `macos-arm64` (Soyuz) | Checks the Swift policy against the shared policy, builds an unsigned iPhone app and uploads it as `tadooer-ios-<version>-unsigned.ipa` with its checksum. See [mobile.md](mobile.md#iphone).                   |
+| `ios`           | `macos-arm64` (the Mac workstation) | Checks the Swift policy against the shared policy, builds an unsigned iPhone app and uploads it as `tadooer-ios-<version>-unsigned.ipa` with its checksum. See [mobile.md](mobile.md#iphone).                   |
 
-The desktop jobs upload over plain HTTP to Almaz on the LAN
-(`GITEA_ORIGIN_ADDRESS=10.0.0.200`, with `git.subcult.tv` as the host name)
+The desktop jobs upload over plain HTTP to the edge server on the LAN
+(the `GITEA_ORIGIN_ADDRESS` repository variable, for example `192.0.2.200`, with `git.subcult.tv` as the host name)
 instead of through Cloudflare, which refuses request bodies over 100 MB. The
 token on that connection is the workflow's own, which expires with the job.
 
@@ -43,27 +43,27 @@ rewritten. Each desktop job publishes its platform's update metadata after
 all archives and checksums, so incomplete releases are not offered by the app.
 
 For owner Mac builds, set repository variables `SUITE_MAC_SIGN=development`
-and `SUITE_MAC_SIGN_IDENTITY` to an identity in the Soyuz runner's keychain.
+and `SUITE_MAC_SIGN_IDENTITY` to an identity in the Mac workstation runner's keychain.
 The runner must be able to sign without an interactive prompt. Keep the same
 signing requirement across updates. Developer ID distribution additionally
 needs notarization credentials; see [signing](desktop.md#release-metadata-and-signing).
 
-## The deploy on nuc
+## The deploy on the production server
 
 The `server` job holds one SSH key, stored base64-encoded on one line as the
-repository secret `NUC_DEPLOY_KEY_B64`, with nuc's host key in
+repository secret `NUC_DEPLOY_KEY_B64`, with the production server host key in
 `NUC_KNOWN_HOSTS`. Keep every secret on one line: the runner prints each
 step's environment, and Gitea masks a secret only where the printed text
 matches it exactly. The first key was stored with its line breaks, appeared in
 the `server` job logs of the public repository, and was replaced on
-2026-11-04. On nuc the key's
+2026-11-04. On the production server the key's
 `authorized_keys` entry is
-`restrict,from="10.0.0.50",command="/usr/local/sbin/tadooer-release-ssh"`: it
-works only from Kvant (both CI runners leave through Kvant's address) and can
+`restrict,from="192.0.2.50",command="/usr/local/sbin/tadooer-release-ssh"`: it
+works only from the development host (both CI runners leave through the development host's address) and can
 run only:
 
 - `receive <version>`: loads the image from standard input, checks its version
-  label and pushes it to nuc's registry `127.0.0.1:5000`;
+  label and pushes it to the production server's registry `127.0.0.1:5000`;
 - `deploy <version> <revision>`: the release itself;
 - `status`: the public build and readiness.
 
@@ -98,9 +98,9 @@ carried over from the previous release.
 
 ## Change the release tools
 
-The tools on nuc are copies. After changing `tadooer-release.sh`,
+The tools on the production server are copies. After changing `tadooer-release.sh`,
 `tadooer-release-ssh.sh`, `fingerprint.py` or `deploy/release-channel.mjs`,
-install them on nuc from a checkout of the merged change:
+install them on the production server from a checkout of the merged change:
 
 ```sh
 sudo deploy/production/install-release-tools.sh
@@ -110,7 +110,7 @@ It prints the installed files' checksums.
 
 ## The macOS runner
 
-Soyuz runs `act_runner` 0.6.1 as the LaunchAgent `tv.subcult.act-runner`
+The Mac workstation runs `act_runner` 0.6.1 as the LaunchAgent `tv.subcult.act-runner`
 (`~/Library/LaunchAgents/tv.subcult.act-runner.plist`), from
 `~/.local/opt/act_runner` with its registration and configuration in
 `~/.local/share/act_runner`. It is registered to the `subculture-collective` organization, with

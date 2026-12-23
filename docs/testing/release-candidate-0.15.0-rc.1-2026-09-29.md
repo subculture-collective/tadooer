@@ -15,7 +15,7 @@ its soak were read, not changed.
 | Migrations         | 41 (production: 19)                                                                                                               |
 | Automation catalog | 102 entries                                                                                                                       |
 
-Production on nuc runs `tadooer-suite-1` from
+Production runs `tadooer-suite-1` from
 `sha256:68438591510360e82e84d98e83d2825bce5134004a884a26e55c75403080548f`,
 labelled revision `a6983dc` and version `0.14.1-calendar`, observed read-only
 on 2026-09-29.
@@ -33,12 +33,12 @@ An earlier push of the same source as `0.14.0-rc.1`
 | `pnpm test:phase8`, `pnpm test:phase9`, backup script syntax and ShellCheck              | passed                                      |
 | Production Compose rendered with a placeholder digest                                    | passed                                      |
 | `deploy/verify-phase8-compose.sh` (build, readiness, metrics, restart, restore, promote) | passed in 49 s                              |
-| Push to the nuc registry through an SSH tunnel, then pull by digest                      | passed; registry digest matches local build |
+| Push to the production server registry through an SSH tunnel, then pull by digest                      | passed; registry digest matches local build |
 
 ## Backup, upgrade and rollback rehearsal
 
 Run with `deploy/rehearse-upgrade.sh <production-image> <candidate-image>` on
-a disposable volume on Kvant: loopback only, no Baïkal and no production data.
+a disposable volume on the development host: loopback only, no Baïkal and no production data.
 Script output, counts only:
 
 | Step | Binary     | Action                                              | Result                                     |
@@ -58,7 +58,7 @@ These need the owner:
 
 - **Soak disposition.** The pinned soak's outcome must be recorded before
   production changes.
-- **Production backup and deploy.** Take `deploy/production/backup.sh` on nuc,
+- **Production backup and deploy.** Take `deploy/production/backup.sh` on the production server,
   set `SUITE_IMAGE` to the digest above, `docker compose pull`, then
   `docker compose up -d --wait`, and verify `/api/build`, `/api/ready`
   (41 migrations), `/api/metrics`, login and task, connector, focus and restart

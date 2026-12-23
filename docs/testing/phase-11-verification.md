@@ -11,7 +11,7 @@ published once across repeated scheduler ticks and a process restart, an
 explicit 503 is retried with bounded delay, completion cancels the obsolete
 start reminder, and status contains neither the publisher token nor task notes.
 
-Production acceptance is separate evidence. On NUC, install an ACL-limited
+Production acceptance is separate evidence. On the production server, install an ACL-limited
 publisher token on the private `management` network, deploy by immutable image
 digest, enable preferences through the owner UI, send a test, then observe one
 real lead and one real at-start notification. Confirm Prometheus health, run the

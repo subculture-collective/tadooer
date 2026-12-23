@@ -23,7 +23,7 @@ Tadooer server; no privileged update command is exposed to the remote page.
 
 - Keep the existing packager and Electron native macOS updater; do not add
   an update server or replace the desktop framework.
-- Release updates need identity signatures. Soyuz has an existing Apple
+- Release updates need identity signatures. The Mac workstation has an existing Apple
   Development identity, and an isolated signing probe verified successfully.
   Test native update acceptance before claiming working automatic install.
   Public Developer ID/notarized distribution remains a separate credential
@@ -50,12 +50,12 @@ Tadooer server; no privileged update command is exposed to the remote page.
   publisher, SemVer channels and partial-release filtering implemented.
 - Release stamping, final metadata assets, signed Mac ZIPs and verified portable
   Linux downloads implemented. No renderer update IPC or task-server credentials.
-- Isolated Soyuz fixture: identity-signed Electron 43.3.0 apps updated from 1.0.0
+- Isolated Mac workstation fixture: identity-signed Electron 43.3.0 apps updated from 1.0.0
   to 1.0.1 through the native Squirrel download/restart/install path. The replaced
   bundle passed strict codesign verification. Used a separate bundle identifier
   and profile; the installed Tadooer app was not changed.
 - Focused desktop suite: 137 tests passed. Full verify passed, along with Linux release packaging and
   hidden-window smoke checks. Signed Mac arm64 and universal ZIP/DMG packaging,
-  startup and hidden-window smoke checks passed on Soyuz.
-- Development signing works with the existing Soyuz keychain identity. Public
+  startup and hidden-window smoke checks passed on the Mac workstation.
+- Development signing works with the existing Mac workstation keychain identity. Public
   Developer ID signing/notarization has not been exercised without credentials.

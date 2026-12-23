@@ -54,7 +54,7 @@ in-progress operations.
   is `synthetic-issue-token`, and its repository is `fixture/issues`. No fixture
   path is selected by the release entry point.
 
-The repository gate is `pnpm verify`. In the bounded Kuznya test container, the
+The repository gate is `pnpm verify`. In the bounded CI VM test container, the
 equivalent steps can run with explicit worker and harness-timeout flags:
 `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test --maxWorkers=2
 --testTimeout=20000 && pnpm build`. The timeout is a test harness limit; provider
@@ -64,7 +64,7 @@ request deadlines stay at ten seconds.
 
 On branch `feat/github-gitea-issue-sync`, based on
 `3d99b47cdb3e14143e087a6e3c06dbe0dca7c02c`, formatting, ESLint, and all
-workspace type checks passed in the isolated Kuznya test environment. The full
+workspace type checks passed in the isolated CI VM test environment. The full
 run completed with 236 passing tests and three failures. Two timed out during a
 runner stall; a sequential rerun of all eight issue-sync tests and the Phase 9
 trust-boundary test passed (nine tests total). Application deadlines and existing

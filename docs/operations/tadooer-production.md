@@ -1,15 +1,15 @@
 # Tadooer production deployment
 
-The supported daily-driver placement is one Suite container on `nuc`, behind
-Almaz Caddy and the existing Cloudflare wildcard tunnel. The existing NUC
+The supported daily-driver placement is one Suite container on the production server, behind
+the edge server's Caddy and the existing Cloudflare wildcard tunnel. The existing production server
 Baïkal service remains authoritative. Super Productivity stays running during
 the parallel soak.
 
 ## Fixed production boundary
 
 - Public origin: `https://tadooer.subcult.tv`
-- NUC listener: `10.0.0.56:18080`
-- Trusted proxy: Almaz `10.0.0.200/32`
+- Production server listener: port 18080 on the private address set in `SUITE_BIND_ADDRESS`
+- Trusted proxy: the edge server, as a `/32` in `SUITE_TRUSTED_PROXY_CIDRS`
 - Compose networks: existing `productivity` and `monitoring`
 - Notification network: existing private `management`
 - Suite data: `/srv/apps/productivity/data/tadooer`, owned by UID/GID 1000 and
@@ -20,7 +20,7 @@ the parallel soak.
 The Caddy route does not use Authelia. Suite authentication is the application
 boundary, and the Google callback must reach Suite directly. Caddy replaces the
 forwarded client address with its normalized `{client_ip}`; Suite trusts that
-header only when the socket peer is Almaz.
+header only when the socket peer is the edge server.
 
 ## Secrets and first start
 
@@ -91,14 +91,14 @@ deployment and release publication require separate qualification.
 
 ## Backup and monitoring
 
-Run `deploy/production/backup.sh` before the NUC Restic job and include only the
+Run `deploy/production/backup.sh` before the production server Restic job and include only the
 generated `/srv/apps/productivity/data/tadooer/backups` directory in Restic.
 The script makes an online SQLite backup, copies the paired credential key and
 optional OAuth and ntfy publisher configurations, creates `SHA256SUMS`, and
 writes content-free node-exporter textfile metrics. Backup directories and secrets stay mode
-0700/0600. The NUC Prometheus agent scrapes Suite over its private `monitoring` network
-and remote-writes to Dozor; Dozor loads the supplied alert rules. A direct
-Dozor-to-NUC application-port scrape is neither required nor opened. The secret-bearing coherent set is retained only
+0700/0600. The production server Prometheus agent scrapes Suite over its private `monitoring` network
+and remote-writes to the monitoring host; the monitoring host loads the supplied alert rules. A direct
+monitoring-host-to-production-server application-port scrape is neither required nor opened. The secret-bearing coherent set is retained only
 inside the encrypted Restic workflow.
 
 An acceptance restore always uses an isolated Compose project, isolated ports,

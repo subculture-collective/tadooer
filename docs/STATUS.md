@@ -15,12 +15,12 @@ number.
 
 ## Production
 
-A `v*` tag deploys to production on NUC and publishes the desktop packages on
+A `v*` tag deploys to production on the production server and publishes the desktop packages on
 a Gitea release; see [releases.md](operations/releases.md). The
 [releases page](https://git.subcult.tv/subculture-collective/tadooer/releases)
 lists what has shipped, and `https://tadooer.subcult.tv/api/build` reports the
 live version. Each deployment's backup, rehearsal, verification and rollback
-set is in `/srv/apps/productivity/releases/` on NUC.
+set is in `/srv/apps/productivity/releases/` on the production server.
 
 On 2026-11-04, `0.15.0-rc.8` (`22c1657`, 53 migrations) was the first release
 with every job passing: deploy, the Linux tar.gz and the macOS universal zip

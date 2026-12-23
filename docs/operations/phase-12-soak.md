@@ -39,7 +39,7 @@ timer is stopped and disabled until the owner starts a new ledger for the new
 digest. See
 [release-0.15.0-rc.2-2026-10-03.md](../testing/release-0.15.0-rc.2-2026-10-03.md).
 
-The active NUC ledger is `/srv/apps/productivity/soak/20260920-calendar-a6983dc-r2.json`,
+The active production server ledger is `/srv/apps/productivity/soak/20260920-calendar-a6983dc-r2.json`,
 also referenced by `soak/active.json`. It started September 20, 2026 at
 12:55:39.883 UTC with candidate `0.14.1-calendar` / `a6983dc` and digest
 `sha256:68438591510360e82e84d98e83d2825bce5134004a884a26e55c75403080548f`.

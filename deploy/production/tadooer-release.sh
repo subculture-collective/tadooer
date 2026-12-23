@@ -1,5 +1,5 @@
 #!/bin/bash
-# Tadooer release on nuc (issue: automated tag deploys). Run as root.
+# Tadooer release on the production server (issue: automated tag deploys). Run as root.
 #
 #   tadooer-release receive <version>            image tar on stdin -> local registry
 #   tadooer-release deploy <version> <revision>  back up, rehearse, cut over, verify

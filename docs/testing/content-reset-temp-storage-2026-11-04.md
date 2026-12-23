@@ -4,13 +4,13 @@ The integration-preserving reset in PR #210 rolled back on production rc.11
 (`b727166`) when clearing 92,305 content rows, including 7,609 tasks. No reset
 generation committed; all tasks and 81 evaluations remained present. The
 pre-reset coherent backup passed checksums, SQLite integrity and foreign-key
-checks. It stays on NUC with the paired credential material; production data
+checks. It stays on the production server with the paired credential material; production data
 and keys are not test fixtures in this repository.
 
 ## Reproduction
 
 The persistence reset and full API confirmation both succeeded against a
-private backup copy on Kvant. Repeating the API confirmation with the exact
+private backup copy on the development host. Repeating the API confirmation with the exact
 production image isolated the deployment constraint:
 
 | Temporary filesystem            | Confirmation | Result                                   |
@@ -19,7 +19,7 @@ production image isolated the deployment constraint:
 | Read-only root, 16 MiB `/tmp`   | 500          | `SQLITE_FULL` (database or disk is full) |
 | Read-only root, 128 MiB `/tmp`  | 200          | All 92,305 content rows cleared          |
 
-The image was run on NUC with `--network none`; all connector fetches were
+The image was run on the production server with `--network none`; all connector fetches were
 also replaced with rejecting functions. The reproduction used a disposable
 database copy and a synthetic token. Debug output was enabled only in the
 private reproduction bundle. The production bundle, token authority and

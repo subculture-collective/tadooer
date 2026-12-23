@@ -83,7 +83,7 @@ describe("mobile setup page calls", () => {
       ["https://tasks.example.org/app", "path"],
       ["ftp://tasks.example.org", "scheme"],
       ["http://tasks.example.org", "insecure-http"],
-      ["http://10.0.0.50:8080", "private-lan-consent"],
+      ["http://10.20.30.50:8080", "private-lan-consent"],
       ["https://localhost", "localhost-reserved"],
       ["http://localhost:8080", "localhost-reserved"],
     ]) {
@@ -102,19 +102,19 @@ describe("mobile setup page calls", () => {
   it("accepts a private address only with consent and a build that allows it", async () => {
     const allowed = fakes();
     await expect(
-      allowed.api.connect("http://10.0.0.50:8080", true),
-    ).resolves.toMatchObject({ ok: true, origin: "http://10.0.0.50:8080" });
+      allowed.api.connect("http://10.20.30.50:8080", true),
+    ).resolves.toMatchObject({ ok: true, origin: "http://10.20.30.50:8080" });
     expect(allowed.shell.cleartextPermitted).toHaveBeenCalledWith({
-      host: "10.0.0.50",
+      host: "10.20.30.50",
     });
     expect(allowed.shell.setServer).toHaveBeenCalledWith({
-      origin: "http://10.0.0.50:8080",
+      origin: "http://10.20.30.50:8080",
       allowPrivateLanHttp: true,
     });
 
     const notBuilt = fakes({ permitted: false });
     await expect(
-      notBuilt.api.connect("http://10.0.0.50:8080", true),
+      notBuilt.api.connect("http://10.20.30.50:8080", true),
     ).resolves.toMatchObject({ ok: false, reason: "cleartext-build" });
     expect(notBuilt.http.get).not.toHaveBeenCalled();
     expect(notBuilt.shell.setServer).not.toHaveBeenCalled();

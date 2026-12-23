@@ -1,6 +1,6 @@
 # Release 0.15.0-rc.3 deployment, 2026-10-11
 
-Production on nuc now runs `0.15.0-rc.3` from `main` at
+Production now runs `0.15.0-rc.3` from `main` at
 `5660799987770a94698bdb4e44d8983aa72da498` (PR 157, merged the same day). It
 replaces `0.15.0-rc.2` (`420f73d`) and applies migrations 46 and 47 to the
 owner's database.
@@ -22,15 +22,15 @@ trusted-device sessions and the design-system documentation.
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version          | `0.15.0-rc.3`                                                                                                                                                                                                                                |
 | Image            | `127.0.0.1:5000/subculture-collective/productivity-suite@sha256:10fa5a9362689e9ea23d9f6dd9403a94c6aeedbd03117ff5e0f58ae53354025c`                                                                                                            |
-| Built            | On Kvant from `git archive 5660799`, `SUITE_VERSION=0.15.0-rc.3`, `SUITE_REVISION=5660799…`, 2026-10-11T19:04:17Z; loaded on nuc and pushed to its registry                                                                                  |
+| Built            | On the development host from `git archive 5660799`, `SUITE_VERSION=0.15.0-rc.3`, `SUITE_REVISION=5660799…`, 2026-10-11T19:04:17Z; loaded on the production server and pushed to its registry                                                                                  |
 | Desktop artifact | `tadooer-desktop-0.1.0.sha256sums@sha256:6c33718a3c061275f07cea65d3871976ec199e8da0e27a3e7725b1c7b7dc6d23` (the two thin macOS zips built 2026-10-11 and not distributed; the universal zip and dmg of PR 156 are not in `main`'s index yet) |
-| Manifest         | `deploy/releases/0.15.0-rc.3-5660799.json`; nuc release directory `/srv/apps/productivity/releases/20261011-0.15.0-rc.3-5660799`                                                                                                             |
-| Previous image   | `…@sha256:b1d60697c23f8b026d03d429bf929101a90421c2a1aaeef6eb831a0c7a116d34` (`0.15.0-rc.2`, `420f73d`), kept on nuc and in the registry                                                                                                      |
+| Manifest         | `deploy/releases/0.15.0-rc.3-5660799.json`; production-server release directory `/srv/apps/productivity/releases/20261011-0.15.0-rc.3-5660799`                                                                                                             |
+| Previous image   | `…@sha256:b1d60697c23f8b026d03d429bf929101a90421c2a1aaeef6eb831a0c7a116d34` (`0.15.0-rc.2`, `420f73d`), kept on the production server and in the registry                                                                                                      |
 | Migrations       | 45 before, 47 after                                                                                                                                                                                                                          |
 
 ## CI evidence
 
-Hosted runs on the `kuznya` runner keep failing single long tests with
+Hosted runs on the CI VM runner keep failing single long tests with
 `Test timed out in 20000ms` and no assertion failure, as on 2026-10-03:
 
 - Run 14316 on `ff1f67d` (the same import change, before the branch was
@@ -41,7 +41,7 @@ Hosted runs on the `kuznya` runner keep failing single long tests with
   (31 s), 1,207 of 1,213 tests passed, no assertion failure.
 - Runs 14310 (`main` at `07787c4`) and 14305 also failed on timeouts only.
 
-Local evidence on Kvant for `5660799`: `pnpm verify` (format, lint,
+Local evidence on the development host for `5660799`: `pnpm verify` (format, lint,
 typecheck, 1,217 tests in 232 files, build) passed; the import-export suite passed with
 the new cases.
 

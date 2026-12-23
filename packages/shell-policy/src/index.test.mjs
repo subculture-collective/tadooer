@@ -48,17 +48,17 @@ describe("shared shell policy", () => {
       transport: "loopback-http",
     });
     // A Tailscale address is in 100.64/10 and needs the owner's consent.
-    expect(classifyServerAddress("http://100.65.164.66:8080")).toEqual({
+    expect(classifyServerAddress("http://100.64.0.9:8080")).toEqual({
       ok: false,
       reason: "private-lan-consent",
     });
     expect(
-      classifyServerAddress("http://100.65.164.66:8080", {
+      classifyServerAddress("http://100.64.0.9:8080", {
         allowPrivateLanHttp: true,
       }),
     ).toEqual({
       ok: true,
-      origin: "http://100.65.164.66:8080",
+      origin: "http://100.64.0.9:8080",
       transport: "private-lan-http",
     });
     expect(

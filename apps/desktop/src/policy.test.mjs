@@ -125,11 +125,11 @@ describe("server address policy", () => {
 
   it("asks for consent before plain HTTP on a private network address", () => {
     for (const address of [
-      "http://10.0.0.56:18080",
+      "http://10.20.30.56:18080",
       "http://172.16.4.1",
       "http://172.31.255.254",
       "http://192.168.1.20:8080",
-      "http://100.65.164.66",
+      "http://100.64.0.9",
       "http://[fd12:3456:789a::1]:8080",
     ]) {
       expect(classifyServerAddress(address)).toEqual({
@@ -176,7 +176,7 @@ describe("server address policy", () => {
     expect(suiteOrigin("http://167772161", { allowPrivateLanHttp: true })).toBe(
       "http://10.0.0.1",
     );
-    expect(privateLanHost("10.0.0.256")).toBe(false);
+    expect(privateLanHost("10.20.30.256")).toBe(false);
     expect(privateLanHost("fd00::1")).toBe(false);
     expect(privateLanHost(undefined)).toBe(false);
   });
@@ -202,8 +202,8 @@ describe("server address policy", () => {
     expect(normalizeServerInput("  suite.example.test ")).toBe(
       "https://suite.example.test",
     );
-    expect(normalizeServerInput("10.0.0.56:18080")).toBe(
-      "https://10.0.0.56:18080",
+    expect(normalizeServerInput("10.20.30.56:18080")).toBe(
+      "https://10.20.30.56:18080",
     );
     expect(normalizeServerInput("http://127.0.0.1:18080")).toBe(
       "http://127.0.0.1:18080",

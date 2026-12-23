@@ -326,7 +326,7 @@ Settings → Privacy & Security → Local Network.
 
 ## macOS smoke run
 
-Run so far, 2026-10-11, on Soyuz (macOS 26.6.2, Apple M3), with
+Run so far, 2026-10-11, on the Mac workstation (macOS 26.6.2, Apple M3), with
 `tadooer-desktop-0.1.0-darwin-universal.dmg`, SHA-256
 `555c55be482e7e2dc7bef1b8a66b1fd7dab258f8297f920a43421c69456d2fe0`, built on
 that Mac from `feat/desktop-mac-dmg`, so the copy carried no quarantine mark:

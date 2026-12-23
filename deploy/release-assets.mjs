@@ -8,7 +8,7 @@
 // is replaced, so a rerun of the release workflow is safe. A tag with a
 // pre-release part (v1.2.3-rc.1) becomes a pre-release.
 //
-// GITEA_ORIGIN_ADDRESS (for example 10.0.0.200) sends the requests over plain
+// GITEA_ORIGIN_ADDRESS (for example 192.0.2.200) sends the requests over plain
 // HTTP to that address on the LAN, with the server's host name, instead of
 // through Cloudflare: Cloudflare refuses request bodies over 100 MB, and the
 // desktop packages are larger. The workflow token lives only for the job.

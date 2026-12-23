@@ -9,7 +9,7 @@ for both bundled and existing instances.
 
 ## Environment
 
-`deploy/verify-baikal-setup.sh` on Kvant, Docker 29.7.2. Compose project
+`deploy/verify-baikal-setup.sh` on the development host, Docker 29.7.2. Compose project
 `suite-baikal-setup-<pid>`: Suite on 127.0.0.1:18780, bundled Baikal on
 127.0.0.1:18786, a separate "existing" Baikal container on 127.0.0.1:18787
 joined to the project network as `existing-baikal`. Six credentials were
@@ -17,7 +17,7 @@ generated into a mode-0700 temporary directory as mode-0600 files; no
 password appeared on a command line, in output or in Suite logs (the gate
 checks both). All containers, volumes, the network and the credential
 directory were removed on exit and confirmed absent afterwards. Production
-(`nuc`) and its Baikal were not contacted.
+(the production server) and its Baikal were not contacted.
 
 Exploratory probes on September 25 against a separate disposable Baikal
 (`127.0.0.1:18486`, since removed) recorded the response shapes the CalDAV

@@ -9,7 +9,7 @@ production or hosted-MCP claim, and no real owner data was involved.
 
 | Item        | Value                                                                                                                                                                                                                                                       |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Host        | Kvant                                                                                                                                                                                                                                                       |
+| Host        | Development host                                                                                                                                                                                                                                                       |
 | Server      | `docker compose -p suite-assistant-qual` from main `4f6a46619038`, `http://127.0.0.1:18580`, 31 migrations                                                                                                                                                  |
 | MCP runtime | `apps/mcp-stdio` bundled on the host with esbuild (sha256 `4387409c43118814…`), launched as `tadooer-mcp` with `TADOOER_MCP_CONFIG`                                                                                                                         |
 | Claude Code | 2.1.282, `claude -p --output-format json --max-turns 12 --dangerously-skip-permissions --disallowedTools Bash,Edit,Write,MultiEdit,NotebookEdit,WebFetch,WebSearch,Agent,Task --plugin-dir plugins/tadooer --strict-mcp-config --mcp-config <tadooer only>` |
@@ -78,4 +78,4 @@ unrelated to Tadooer and did not affect the runs.
 
 The disposable stack and its volumes were removed afterwards. The harness
 scripts and the client transcripts (synthetic data only, no token secret) are
-kept privately on Kvant in `~/.local/state/tadooer-client-qualification-20260925/`.
+kept privately on the development host in `~/.local/state/tadooer-client-qualification-20260925/`.
