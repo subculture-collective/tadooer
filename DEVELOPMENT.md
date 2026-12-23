@@ -235,7 +235,7 @@ Production rollout and rollback procedures are in
 calm-day suppression, explicit transient retry, ambiguous-response fail-closed
 behavior, redacted owner health APIs, Settings controls, scheduler restart
 replay, and the disposable recovery image. Live ntfy acceptance uses a dedicated
-write-only publisher on NUC's private `management` network as documented in
+write-only publisher on the production server's private `management` network as documented in
 [`docs/operations/tadooer-production.md`](docs/operations/tadooer-production.md).
 
 Build the Linux desktop bundle, its `tar.gz` and a SHA-256 file with
@@ -319,9 +319,9 @@ production deployment or a universal provider compatibility claim.
 
 ## Existing systems under consideration
 
-- Super Productivity fork: `/home/onnwee/Projects/forks/super-productivity`
-- Daymark calendar: `/home/onnwee/Projects/tools/calendar-app`
-- Super Productivity MCP suite: `/home/onnwee/Projects/tools/super-productivity-mcp`
+- Super Productivity fork: `~/Projects/forks/super-productivity`
+- Daymark calendar: `~/Projects/tools/calendar-app`
+- Super Productivity MCP suite: `~/Projects/tools/super-productivity-mcp`
 - Baikal: deployed service; source repository or deployment definition still to
   be identified during discovery
 - SuperSync: currently developed and shipped from the Super Productivity

@@ -12,7 +12,7 @@ describe("subscription URL policy", () => {
   it("accepts http(s) and webcal feeds on public and private LAN hosts", () => {
     for (const raw of [
       "https://calendar.example.test/private/abc.ics",
-      "http://10.0.0.56:8080/feed.ics",
+      "http://10.20.30.56:8080/feed.ics",
       "https://192.168.1.20/cal.ics",
       "webcal://calendar.example.test/feed.ics",
     ]) {
@@ -69,7 +69,7 @@ describe("subscription URL policy", () => {
     expect(isBlockedSubscriptionHost("127.0.0.1")).toBe(true);
     expect(isBlockedSubscriptionHost("::1")).toBe(true);
     expect(isBlockedSubscriptionHost("fe80::abcd")).toBe(true);
-    expect(isBlockedSubscriptionHost("10.0.0.50")).toBe(false);
+    expect(isBlockedSubscriptionHost("10.20.30.50")).toBe(false);
     expect(isBlockedSubscriptionHost("2001:db8::1")).toBe(false);
     expect(isBlockedSubscriptionHost("calendar.example.test")).toBe(false);
   });

@@ -1,5 +1,7 @@
+# Template: replace APP_SERVER_ADDRESS with the private address of the production server
+# (the value of SUITE_BIND_ADDRESS in the compose file) before copying this file.
 http://tadooer.subcult.tv {
-	reverse_proxy 10.0.0.56:18080 {
+	reverse_proxy APP_SERVER_ADDRESS:18080 {
 		header_up Host {host}
 		header_up X-Forwarded-Proto https
 		header_up X-Forwarded-For {client_ip}

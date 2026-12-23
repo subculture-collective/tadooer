@@ -13,7 +13,7 @@ upstream release. `deploy/verify-parity-reference.py` passed against these pins.
   `42ded9f31a132bf92633b0c78ad4ebf1d87c0f71`; model-config cross-model version **4.5**.
 - Installed app (re-pinned September 25): the local plugin-actions build of
   upstream v19.1.0 at `~/.local/opt/super-productivity-19.1.0-plugin-actions`
-  on Kvant, used by the launcher. It adds plugin allowlist changes for
+  on the development host, used by the launcher. It adds plugin allowlist changes for
   recurrence and issue providers and does not auto-update. `app.asar` SHA-256
   `edecae404cc8bb5eee67421bab258c1e294ba13e5e1dc003dfb85733f8f9b2ba`; the
   stock 19.1.0 artifact (`2133ce92…`) is the previous installed pin. An exact

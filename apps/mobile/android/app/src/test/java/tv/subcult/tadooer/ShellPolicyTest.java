@@ -20,11 +20,11 @@ public class ShellPolicyTest {
     public void acceptsCanonicalOrigins() {
         assertEquals(ShellPolicy.HTTPS, ShellPolicy.classifyOrigin(ORIGIN, false));
         assertEquals(ShellPolicy.HTTPS, ShellPolicy.classifyOrigin("https://tasks.example.org:8443", false));
-        assertEquals(ShellPolicy.HTTPS, ShellPolicy.classifyOrigin("https://10.0.0.50", false));
+        assertEquals(ShellPolicy.HTTPS, ShellPolicy.classifyOrigin("https://10.20.30.50", false));
         assertEquals(ShellPolicy.LOOPBACK_HTTP, ShellPolicy.classifyOrigin("http://127.0.0.1:8080", false));
         assertEquals(ShellPolicy.LOOPBACK_HTTP, ShellPolicy.classifyOrigin("http://[::1]:8080", false));
-        assertEquals(ShellPolicy.PRIVATE_LAN_HTTP, ShellPolicy.classifyOrigin("http://10.0.0.50:8080", true));
-        assertEquals(ShellPolicy.PRIVATE_LAN_HTTP, ShellPolicy.classifyOrigin("http://100.65.164.66", true));
+        assertEquals(ShellPolicy.PRIVATE_LAN_HTTP, ShellPolicy.classifyOrigin("http://10.20.30.50:8080", true));
+        assertEquals(ShellPolicy.PRIVATE_LAN_HTTP, ShellPolicy.classifyOrigin("http://100.64.0.9", true));
     }
 
     @Test
@@ -53,7 +53,7 @@ public class ShellPolicyTest {
             "https://example.org#x"
         };
         for (String origin : refused) assertNull(origin, ShellPolicy.classifyOrigin(origin, true));
-        assertNull(ShellPolicy.classifyOrigin("http://10.0.0.50:8080", false));
+        assertNull(ShellPolicy.classifyOrigin("http://10.20.30.50:8080", false));
     }
 
     @Test

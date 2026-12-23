@@ -1,7 +1,7 @@
 name: release
 
 # A version tag (v0.15.0-rc.7) verifies the tagged commit, deploys it to
-# production on nuc and publishes the desktop packages on a Gitea release.
+# production on the production server and publishes the desktop packages on a Gitea release.
 # "Run workflow" with an existing tag builds and deploys that tag again; a tag
 # that is already live is left as it is. See docs/operations/releases.md.
 
@@ -65,7 +65,7 @@ jobs:
 
   server:
     needs: verify
-    # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+    # The deploy keys accept only the deploy runners' address, so this job needs their label.
     runs-on: [ubuntu-24.04, kvant]
     timeout-minutes: 30
     container:
@@ -88,7 +88,7 @@ jobs:
             --build-arg "SUITE_REVISION=$REVISION" \
             --build-arg "SUITE_BUILD_DATE=$(date -u +%FT%TZ)" .
 
-      - name: Deploy to nuc
+      - name: Deploy to the production server
         shell: bash
         env:
           # One line of base64: Gitea masks a secret in the log only when the
@@ -106,7 +106,7 @@ jobs:
           printf '%s\n' "$NUC_KNOWN_HOSTS" > "$RUNNER_TEMP/nuc-known-hosts"
           nuc=(ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes
             -o "UserKnownHostsFile=$RUNNER_TEMP/nuc-known-hosts" -o ServerAliveInterval=30 "$DEPLOY_TARGET")
-          echo "Sending tadooer:$VERSION to nuc"
+          echo "Sending tadooer:$VERSION to the production server"
           docker save "tadooer:$VERSION" | "${nuc[@]}" receive "$VERSION"
           "${nuc[@]}" deploy "$VERSION" "$REVISION"
 
@@ -155,8 +155,8 @@ jobs:
           GITEA_SERVER_URL: ${{ github.server_url }}
           GITEA_REPOSITORY: ${{ github.repository }}
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          # Cloudflare refuses uploads over 100 MB; go to Almaz on the LAN.
-          GITEA_ORIGIN_ADDRESS: 10.0.0.200
+          # Cloudflare refuses uploads over 100 MB; go to the production server on the LAN.
+          GITEA_ORIGIN_ADDRESS: ${{ vars.RELEASE_ORIGIN_ADDRESS }}
         run: node deploy/release-assets.mjs "$TAG" apps/desktop/dist-packages/*.tar.gz apps/desktop/dist-packages/*.tar.gz.sha256 apps/desktop/dist-packages/tadooer-desktop-update-linux-x64.json
 
   desktop-mac:
@@ -202,8 +202,8 @@ jobs:
           GITEA_SERVER_URL: ${{ github.server_url }}
           GITEA_REPOSITORY: ${{ github.repository }}
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          # Cloudflare refuses uploads over 100 MB; go to Almaz on the LAN.
-          GITEA_ORIGIN_ADDRESS: 10.0.0.200
+          # Cloudflare refuses uploads over 100 MB; go to the production server on the LAN.
+          GITEA_ORIGIN_ADDRESS: ${{ vars.RELEASE_ORIGIN_ADDRESS }}
         run: |
           cd apps/desktop/dist-packages
           node ../../../deploy/release-assets.mjs "$TAG" *.zip *.zip.sha256 *.dmg *.dmg.sha256 tadooer-desktop-update-darwin-universal.json
@@ -291,7 +291,7 @@ jobs:
           GITEA_SERVER_URL: ${{ github.server_url }}
           GITEA_REPOSITORY: ${{ github.repository }}
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          GITEA_ORIGIN_ADDRESS: 10.0.0.200
+          GITEA_ORIGIN_ADDRESS: ${{ vars.RELEASE_ORIGIN_ADDRESS }}
         run: node deploy/release-assets.mjs "$TAG" dist-android/*.apk dist-android/*.apk.sha256
 
   ios:
@@ -341,5 +341,5 @@ jobs:
           GITEA_SERVER_URL: ${{ github.server_url }}
           GITEA_REPOSITORY: ${{ github.repository }}
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          GITEA_ORIGIN_ADDRESS: 10.0.0.200
+          GITEA_ORIGIN_ADDRESS: ${{ vars.RELEASE_ORIGIN_ADDRESS }}
         run: node deploy/release-assets.mjs "$TAG" dist-ios/*.ipa dist-ios/*.ipa.sha256

@@ -6,7 +6,7 @@ transport, credential, or production integration is introduced by this document.
 ## Evidence inspected
 
 This analysis is based on the local source checkout
-`/home/onnwee/Projects/tools/super-productivity-mcp` at commit
+`~/Projects/tools/super-productivity-mcp` at commit
 `82cf129fb48714dc91898aeb1067483d663e7a5e`. The checkout had unrelated local
 changes when inspected; none were modified.
 

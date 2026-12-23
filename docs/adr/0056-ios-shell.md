@@ -65,7 +65,7 @@ accepts. Unlike Android, no rebuild is needed for a new private address.
 
 ## Distribution
 
-The owner has an Apple Development certificate on Soyuz and no distribution
+The owner has an Apple Development certificate on the Mac workstation and no distribution
 setup. The release workflow publishes an unsigned iPhone build
 (`tadooer-ios-<version>-unsigned.ipa`), which Xcode, a sideloading tool with
 an Apple ID, or a later paid-account workflow signs for a device. Without a

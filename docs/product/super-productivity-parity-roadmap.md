@@ -118,7 +118,7 @@ These issues are marked `hitl`. Everything else can be finished by an agent.
 | [#240](https://github.com/subculture-collective/tadooer/issues/142) | Accept file storage limits and the app-link boundary              |
 | [#241](https://github.com/subculture-collective/tadooer/issues/143) | Choose a Windows runner, a signing option and an update path      |
 | [#244](https://github.com/subculture-collective/tadooer/issues/146) | Provide a real v20 backup for an identity-and-size diff           |
-| [#261](https://github.com/subculture-collective/tadooer/issues/163) | Enter the admin password for Xcode's first launch on Soyuz        |
+| [#261](https://github.com/subculture-collective/tadooer/issues/163) | Enter the admin password for Xcode's first launch on the Mac workstation        |
 | [#262](https://github.com/subculture-collective/tadooer/issues/164) | Choose local scheduling or APNs, which needs a paid Apple account |
 | [#297](https://github.com/subculture-collective/tadooer/issues/199) | Test reminder delivery on a real iPhone                           |
 | [#307](https://github.com/subculture-collective/tadooer/issues/209) | Connect two real Google accounts for qualification                |

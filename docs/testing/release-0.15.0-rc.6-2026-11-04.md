@@ -1,6 +1,6 @@
 # Release 0.15.0-rc.6 deployment, 2026-11-04
 
-Production on nuc now runs `0.15.0-rc.6` from `main` at
+Production now runs `0.15.0-rc.6` from `main` at
 `e81ecea7f34f6e43de4460952f4079709cb0d6f1`. It replaces `tadooer:seo-f59bafc`,
 which was rc.5 (`490b7e7`) with the October 14 SEO metadata overlay, and
 applies migration 53 (`0058_calendar_feed_visibility`) to the owner's database.
@@ -19,16 +19,16 @@ carried) and GPL-3.0-or-later licensing (PR #192).
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Version        | `0.15.0-rc.6`                                                                                                                     |
 | Image          | `127.0.0.1:5000/subculture-collective/productivity-suite@sha256:ed9e6b7cbf6428588618c8b3067be4c65fdc79008153adc41dc6357682d7dcbb` |
-| Built          | On Kvant from `git archive e81ecea`, `SUITE_VERSION=0.15.0-rc.6`, 2026-11-04T01:54:13Z; loaded on nuc and pushed to its registry  |
-| Manifest       | `deploy/releases/0.15.0-rc.6-e81ecea.json`; nuc release directory `/srv/apps/productivity/releases/20261104-0.15.0-rc.6-e81ecea`  |
-| Previous image | `tadooer:seo-f59bafc` (image `sha256:2efc9829…`), kept on nuc; its base is rc.5 `…@sha256:4e0ee526…`                              |
+| Built          | On the development host from `git archive e81ecea`, `SUITE_VERSION=0.15.0-rc.6`, 2026-11-04T01:54:13Z; loaded on the production server and pushed to its registry  |
+| Manifest       | `deploy/releases/0.15.0-rc.6-e81ecea.json`; production-server release directory `/srv/apps/productivity/releases/20261104-0.15.0-rc.6-e81ecea`  |
+| Previous image | `tadooer:seo-f59bafc` (image `sha256:2efc9829…`), kept on the production server; its base is rc.5 `…@sha256:4e0ee526…`                              |
 | Migrations     | 52 before, 53 after (`0058_calendar_feed_visibility`)                                                                             |
 | Desktop        | rc.3 artifact reference retained; no native package rebuilt or distributed                                                        |
 
 ## Evidence before cutover
 
 - Hosted `verify` passed on PR #199 (run 18037, `c4d22fa`) and on its merge to main (run 18039, `e81ecea`).
-- Local `pnpm verify` on Kvant for the PR #199 head: format, lint, typecheck, 1,334 tests in 252 files, builds.
+- Local `pnpm verify` on the development host for the PR #199 head: format, lint, typecheck, 1,334 tests in 252 files, builds.
 - `nuc-prepare.sh` wrote the documented online backup `backups/20261104T015527Z` (checksums ok), a Baïkal copy (integrity ok, 237 calendar objects), per-table fingerprints and `SHA256SUMS` under `before/`.
 - `nuc-verify-backup.sh` restored the set into network-less containers. The previous image served it with 52 migrations and changed nothing. The new image served it with 53 migrations; the only differences were the migration record and `calendar_feed_capabilities`, whose one existing feed gained `visibility = 'full'` and a null `identity_salt`. Integrity ok, no foreign-key violations.
 

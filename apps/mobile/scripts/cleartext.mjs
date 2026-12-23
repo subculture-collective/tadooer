@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
  * builds, and still has to tick the consent box on the setup page.
  *
  *   node scripts/cleartext.mjs                 print the current hosts
- *   node scripts/cleartext.mjs 10.0.0.50       allow these private addresses
+ *   node scripts/cleartext.mjs 10.20.30.50    allow these private addresses
  *   node scripts/cleartext.mjs --reset         back to the committed default
  *   node scripts/cleartext.mjs --trust-user-ca [addresses]
  *                                              also trust certificate

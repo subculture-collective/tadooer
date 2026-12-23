@@ -1,5 +1,5 @@
 #!/bin/bash
-# Forced command for the release workflow's deploy key on nuc. The key's
+# Forced command for the release workflow's deploy key on the production server. The key's
 # authorized_keys entry is `restrict,command="/usr/local/sbin/tadooer-release-ssh"`,
 # so this is all the key can run. Arguments are passed as words, never
 # evaluated; tadooer-release validates them again.

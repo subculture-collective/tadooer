@@ -163,7 +163,7 @@ it("subscribes to a feed, projects and hides events, converts once and auto-impo
           return Promise.resolve(["127.0.0.1"]);
         if (hostname === "unknown.example.test")
           return Promise.reject(new Error("ENOTFOUND"));
-        return Promise.resolve(["10.0.0.56"]);
+        return Promise.resolve(["10.20.30.56"]);
       },
       sessionClock: clock,
       disableNotificationTimer: true,
@@ -647,7 +647,7 @@ it("lets the assistant read subscriptions, convert an event once, hide it and re
     };
     const server = await startSuiteServer(configuration(directory), {
       subscriptionFetch: fakeFetch,
-      subscriptionLookup: () => Promise.resolve(["10.0.0.56"]),
+      subscriptionLookup: () => Promise.resolve(["10.20.30.56"]),
       sessionClock: new ManualSessionClock(now),
       disableNotificationTimer: true,
     });

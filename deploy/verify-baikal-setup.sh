@@ -57,9 +57,9 @@ test -n "$baikal_image"
 test "$baikal_image" = "$production_image"
 case "$baikal_image" in *@sha256:*) ;; *) exit 1 ;; esac
 digest_suite="registry.subcult.tv/productivity-suite/suite@sha256:$(printf 'a%.0s' $(seq 1 64))"
-SUITE_IMAGE="$digest_suite" docker compose -f deploy/production/compose.yaml config --quiet
-test "$(SUITE_IMAGE="$digest_suite" docker compose -f deploy/production/compose.yaml config --services | sort | tr '\n' ' ')" = "suite "
-test "$(SUITE_IMAGE="$digest_suite" BAIKAL_ENDPOINT=http://baikal-bundled/dav.php/ \
+SUITE_BIND_ADDRESS=192.0.2.56 SUITE_TRUSTED_PROXY_CIDRS=192.0.2.200/32 SUITE_IMAGE="$digest_suite" docker compose -f deploy/production/compose.yaml config --quiet
+test "$(SUITE_BIND_ADDRESS=192.0.2.56 SUITE_TRUSTED_PROXY_CIDRS=192.0.2.200/32 SUITE_IMAGE="$digest_suite" docker compose -f deploy/production/compose.yaml config --services | sort | tr '\n' ' ')" = "suite "
+test "$(SUITE_BIND_ADDRESS=192.0.2.56 SUITE_TRUSTED_PROXY_CIDRS=192.0.2.200/32 SUITE_IMAGE="$digest_suite" BAIKAL_ENDPOINT=http://baikal-bundled/dav.php/ \
   docker compose -f deploy/production/compose.yaml --profile bundled-baikal config --services | sort | tr '\n' ' ')" = "baikal-bundled suite "
 record production-compose-render '"default: suite only; bundled-baikal profile: suite + baikal-bundled; one pinned digest"'
 

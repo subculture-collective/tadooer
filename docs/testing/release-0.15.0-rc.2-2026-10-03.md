@@ -1,6 +1,6 @@
 # Release 0.15.0-rc.2 deployment, 2026-10-03
 
-Production on nuc now runs `0.15.0-rc.2` from `main` at
+Production now runs `0.15.0-rc.2` from `main` at
 `420f73d278b2bad19c8207a84a3e38c2d3fd7a06`. It replaces `0.14.1-calendar`
 (`a6983dc`) and applies migrations 20 to 45 to the owner's database.
 
@@ -30,16 +30,16 @@ beside the ledger:
 | Version          | `0.15.0-rc.2` (`0.15.0-rc.1` belongs to `65820d8`)                                                                                          |
 | Image            | `127.0.0.1:5000/subculture-collective/productivity-suite@sha256:b1d60697c23f8b026d03d429bf929101a90421c2a1aaeef6eb831a0c7a116d34`           |
 | Desktop artifact | `tadooer-desktop-0.1.0-linux-x64.tar.gz@sha256:30b0bc6e7c337ced7aed8539fb8ee6a10ea5fbdf3e181933de78b61b37182011` (built, not distributed)   |
-| Manifest         | `deploy/releases/0.15.0-rc.2-420f73d.json`; nuc release directory `/srv/apps/productivity/releases/20261003-0.15.0-rc.2-420f73d`            |
+| Manifest         | `deploy/releases/0.15.0-rc.2-420f73d.json`; production-server release directory `/srv/apps/productivity/releases/20261003-0.15.0-rc.2-420f73d`            |
 | Channel          | `/srv/apps/productivity/releases/channels/stable.json`; previous manifest in `history/2026-09-20T12-38-01.166044Z-0.14.1-calendar.json`     |
-| Previous image   | `…@sha256:68438591510360e82e84d98e83d2825bce5134004a884a26e55c75403080548f` (`0.14.1-calendar`, `a6983dc`), kept on nuc and in the registry |
+| Previous image   | `…@sha256:68438591510360e82e84d98e83d2825bce5134004a884a26e55c75403080548f` (`0.14.1-calendar`, `a6983dc`), kept on the production server and in the registry |
 | Migrations       | 19 before, 45 after                                                                                                                         |
 
 ## CI evidence
 
 Hosted run 12349 on `420f73d` failed with 30 tests, every one
-`Test timed out` and none an assertion. It ran on the new `kuznya` runner
-(2 CPU, 4 GiB per job), which replaced the `kvant` runner the same day; single
+`Test timed out` and none an assertion. It ran on the new CI VM runner
+(2 CPU, 4 GiB per job), which replaced the development-host runner the same day; single
 server tests took 20–95 s there. A rerun was queued behind about 130 jobs and
 was not awaited.
 

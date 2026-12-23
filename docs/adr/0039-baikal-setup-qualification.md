@@ -10,7 +10,7 @@ encrypted connectors), ADR 0009 (bounded CalDAV planning) and ADR 0017 (the
 bridge treats bundled and existing Baikal as equivalent CalDAV endpoints).
 
 Before this change the development Compose file bundled a pinned Baikal, but
-the production Compose file assumed the pre-existing NUC Baikal service, the
+the production Compose file assumed the pre-existing production server Baikal service, the
 only setup driver was a test-only disposable script, and every connection
 failure surfaced as one generic "could not be verified" message. An owner
 pointing the Suite at an existing Baikal had no way to learn whether the
@@ -23,7 +23,7 @@ connection was refused.
 
 `deploy/production/compose.yaml` gains a `baikal-bundled` service behind the
 Compose profile `bundled-baikal`. It is opt-in: the default deployment keeps
-the existing NUC Baikal as the authoritative service and `BAIKAL_ENDPOINT`
+the existing production server Baikal as the authoritative service and `BAIKAL_ENDPOINT`
 keeps its default. The bundled service:
 
 - uses the same immutable image digest as the development Compose file
@@ -33,8 +33,8 @@ keeps its default. The bundled service:
   depend on it in Compose because the default deployment has no such service;
 - keeps `Specific/` (authoritative DAV SQLite and resources) and `config/` on
   bind mounts under `/srv/apps/productivity/data/tadooer-baikal`, beside the
-  Suite data directory, so the NUC backup job can include both;
-- publishes its admin interface only on the NUC loopback
+  Suite data directory, so the production server backup job can include both;
+- publishes its admin interface only on the production server loopback
   (`127.0.0.1:18086`); Caddy does not route it;
 - shares a project-private `tadooer-baikal` network with the Suite. The
   service name is deliberately not `baikal`, because the Suite also joins the

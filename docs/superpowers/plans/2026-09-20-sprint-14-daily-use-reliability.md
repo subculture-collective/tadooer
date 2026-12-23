@@ -19,7 +19,7 @@ production repair requires a new immutable candidate and a fresh soak ledger.
 - [x] Deadline/offline sync, habit sync/UI/automation, and structured capture shipped.
 - [x] Calendar session recovery and full resync shipped; owner resync verified all
   16 Google calendars fresh and current production Planner projection.
-- [x] Restore the NUC Prometheus-agent scrape and Dozor alert-file registration;
+- [x] Restore the production server Prometheus-agent scrape and monitoring-host alert-file registration;
   verify up=1, migrations=19, backup success, and seven healthy/inactive rules.
 - [x] Start a fresh exact-image soak; preserve August and failed collector ledgers.
 - [x] Schedule current-window health/backup observation every fifteen minutes,
@@ -104,7 +104,7 @@ executed after the active soak start.
 
 ## Active soak
 
-NUC ledger: `/srv/apps/productivity/soak/20260920-calendar-a6983dc-r2.json`.
+Production server ledger: `/srv/apps/productivity/soak/20260920-calendar-a6983dc-r2.json`.
 Started: `2026-09-20T12:55:39.883Z` (07:55:39 America/Chicago).
 Earliest possible qualification: September 27 at 07:55:39 America/Chicago.
 Time alone does not qualify the release.

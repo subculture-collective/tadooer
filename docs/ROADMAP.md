@@ -468,8 +468,8 @@ database adapters were shipped.
 ## Phase 9: Production landing and recovery
 
 Phase 9 is operationally deployed as a digest-pinned candidate at
-`https://tadooer.subcult.tv`. NUC owns the Suite container and persistent data;
-Almaz owns the Cloudflare/Caddy edge. The public host/origin boundary, Almaz-only
+`https://tadooer.subcult.tv`. The production server owns the Suite container and persistent data;
+the edge server owns the Cloudflare/Caddy edge. The public host/origin boundary, edge-server-only
 forwarded-address trust, Secure cookies, HSTS, private Prometheus scrape,
 content-free alerts, coherent SQLite/key backup, encrypted Restic inclusion,
 isolated restore, immutable rollback, and forward recovery have passed. A clean
@@ -594,7 +594,7 @@ than being queued or simulated.
   and screenshot capture. The browser console had no warning or error entries.
 - Existing task sync, planner/reminder, Time Block, Active Session, and full
   repository verification gates remain green.
-- Before production deployment, the NUC created and checksum-verified a coherent
+- Before production deployment, the production server created and checksum-verified a coherent
   Suite backup. Post-deploy checks confirmed the exact Phase 13 image revision,
   healthy migration 14, preserved owner and Baïkal/Google provider records,
   10,540 Google event projections, expected `421` unknown-Host and `403`

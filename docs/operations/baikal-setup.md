@@ -9,7 +9,7 @@ pinned upstream image `ckulka/baikal:0.10.1-nginx@sha256:434bdd16…`
 - **Bundled**: the Suite's Compose file runs Baikal beside it.
 - **Existing instance**: the Suite connects to a Baikal you already run.
 
-Production on `nuc` currently uses the existing NUC Baikal
+Production currently uses the existing production server Baikal
 ([tadooer-production.md](tadooer-production.md)). Nothing in this document
 changes that deployment unless an operator chooses the bundled profile.
 
@@ -66,7 +66,7 @@ BAIKAL_ENDPOINT=http://baikal-bundled/dav.php/
 
 then start with `docker compose --profile bundled-baikal up -d --wait` and run
 `health` and `bootstrap` against `http://127.0.0.1:18086` from the host. The
-qualification rendered this profile but did not start it on `nuc`; check the
+qualification rendered this profile but did not start it on the production server; check the
 bind-mount directories' ownership on the first start.
 
 ## Existing Baikal instance
@@ -144,7 +144,7 @@ credential are useless without the matching Baikal data and key.
   `baikal-bundled`, copy `specific/` and `config/` from
   `TADOOER_BAIKAL_DATA_ROOT` into the same backup set with checksums, and
   start it again. This procedure is documented, not scripted, and has not
-  been run on `nuc`.
+  been run on the production server.
 - Existing instance: keep using that instance's own backup, and record which
   Suite backup set pairs with it.
 

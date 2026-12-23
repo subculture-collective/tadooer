@@ -7,7 +7,7 @@ snapshot, not proof of the current live task state.
 
 ## Provenance
 
-- File: `/home/onnwee/.config/superProductivity/backups/2026-09-20_123244.json`
+- File: `~/.config/superProductivity/backups/2026-09-20_123244.json`
 - Modified: September 20, 2026 at 12:32:44 CDT (17:32:44 UTC).
 - Size: 4,191,857 bytes; only 2,447 bytes below the current 4 MiB preview limit.
 - SHA-256: `dfdddc25d21317fc9fb6a00ff5bd7f2e4b0962bd2da19d01e238bfbb411215b3`
